@@ -30,6 +30,7 @@ data字段里面是返回的具体数据
 }
 
 ```
+
 获取当前区块链接口里面，返回结果各字段含义
 ```code
 
@@ -59,6 +60,7 @@ data字段里面是返回的具体数据
     "type": 2 //sse 接口类型，1为获取当前状，2为获取当前区块链接口
 }
 ```
+
 获取当前所有钱包地址，返回结果各字段含义
 ```code
 {
@@ -75,7 +77,7 @@ data字段里面是返回的具体数据
 }
 ```
 
-******************************************************
+***********************************************************
 剩余的接口为非sse接口，是普通的http接口，如果后端有错误信息时会和data平级多个msg字段，里面为错误说明，不报错时没有该字段
 
 http://ip:8080/v1/getblock?hash="xxxx"
@@ -108,10 +110,10 @@ http://ip:8080/v1/getblock?hash="xxxx"
     }
 }
 ```
+
 http://ip:8080/v1/getindex?hash="xxxx"
 获取索引接口 根据提供的hash字段获取索引信息
 返回结果各字段含义
-
 ```code
 {
     "data": {
@@ -121,6 +123,7 @@ http://ip:8080/v1/getindex?hash="xxxx"
     }
 }
 ```
+
 http://ip:8080/v1/gettransaction?txid="xxxx"
 获取transaction接口  根据提供的txid字段 ，返回结果各字段含义
 ```code
@@ -171,6 +174,7 @@ http://ip:8080/v1/gettransactionbytradition?tdid="xxxx"&txid="xxx"
 }
 
 ```
+
 http://ip:8080/v1/gettradition?tdid="xxx"
 根据tdid获取交易，返回结果各字段含义
 ```code
