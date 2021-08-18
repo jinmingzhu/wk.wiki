@@ -10,7 +10,7 @@
 返回的结构都是json结构，这几个接口里面都有个type字段分别对应为1,2,3,4,5，对应的请求地址都为 http://ip:8080/v1/sse （ip对应指定节点地址下同）
 data字段里面是返回的具体数据
 
-获取当前状态接口里面，返回结果各字段含义
+* 获取当前状态接口里面，返回结果各字段含义
 ```code
 {
     "data": {
@@ -28,12 +28,10 @@ data字段里面是返回的具体数据
     },
     "type": 1 //sse 接口类型，1为获取当前状态接口
 }
-
 ```
 
-获取当前区块链接口里面，返回结果各字段含义
+* 获取当前区块链接口里面，返回结果各字段含义
 ```code
-
 {
     "data": [{
         "Head": {
@@ -61,15 +59,15 @@ data字段里面是返回的具体数据
 }
 ```
 
-获取当前所有钱包地址，返回结果各字段含义
+* 获取当前所有钱包地址，返回结果各字段含义
 ```code
 {
     "data": ["MT13AebtBVdthZ6vhv8Ga57gdF2k2PKVwVgM", ...], // 钱包地址数组
     "type": 3 //sse 接口类型，3为获取当前所有的钱包接口
 }
-
 ```
-获取当前besthash，返回结果各字段含义
+
+* 获取当前besthash，返回结果各字段含义
 ```code
 {
     "data": "00000075a8aa66cad819b0b0ca77707b23745fee9ed3aca3d80ebbad7c20ef7e", //块hash
@@ -80,7 +78,7 @@ data字段里面是返回的具体数据
 ***********************************************************
 剩余的接口为非sse接口，是普通的http接口，如果后端有错误信息时会和data平级多个msg字段，里面为错误说明，不报错时没有该字段
 
-http://ip:8080/v1/getblock?hash="xxxx"
+* http://ip:8080/v1/getblock?hash="xxxx"
 获取某个区块接口 
 请求参数需要有hash字段代表某个区块的hash
 返回结果各字段含义
@@ -111,7 +109,7 @@ http://ip:8080/v1/getblock?hash="xxxx"
 }
 ```
 
-http://ip:8080/v1/getindex?hash="xxxx"
+* http://ip:8080/v1/getindex?hash="xxxx"
 获取索引接口 根据提供的hash字段获取索引信息
 返回结果各字段含义
 ```code
@@ -124,7 +122,7 @@ http://ip:8080/v1/getindex?hash="xxxx"
 }
 ```
 
-http://ip:8080/v1/gettransaction?txid="xxxx"
+* http://ip:8080/v1/gettransaction?txid="xxxx"
 获取transaction接口  根据提供的txid字段 ，返回结果各字段含义
 ```code
 {
@@ -149,7 +147,7 @@ http://ip:8080/v1/gettransaction?txid="xxxx"
 }
 ```
 
-http://ip:8080/v1/gettransactionbytradition?tdid="xxxx"&txid="xxx" 
+* http://ip:8080/v1/gettransactionbytradition?tdid="xxxx"&txid="xxx" 
 根据tradition tdid和transaction txid获取transaction，返回结果各字段含义
 ```code
 {
@@ -172,10 +170,9 @@ http://ip:8080/v1/gettransactionbytradition?tdid="xxxx"&txid="xxx"
         }
     }
 }
-
 ```
 
-http://ip:8080/v1/gettradition?tdid="xxx"
+* http://ip:8080/v1/gettradition?tdid="xxx"
 根据tdid获取交易，返回结果各字段含义
 ```code
 {
@@ -203,10 +200,9 @@ http://ip:8080/v1/gettradition?tdid="xxx"
         "Confirm": 0
     }
 }
-
 ```
 
-http://ip:8080/v1/getunspent?address="xxx"
+* http://ip:8080/v1/getunspent?address="xxx"
 根据钱包地址获取unspent，address字段为空获取所有address信息
 一个钱包有多个地址，每个地址下有多个utxo
 ```code
